@@ -265,6 +265,9 @@
         <button onclick="saveAllToDB(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
           <span>Simpan ke DB</span>
         </button>
+        <button id="btnViewDraft" onclick="openDraftModal()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+          <span>Lihat Draf</span>
+        </button>
         <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
           <span>Cetak / Print PDF</span>
         </button>
@@ -287,6 +290,26 @@
 
   <!-- Toast Notifikasi -->
   <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm px-4 py-2.5 rounded-lg shadow-xl border border-slate-700 transition-opacity duration-300"></div>
+
+  <!-- Modal Lihat Draf Tersimpan -->
+  <div id="draftModal" class="no-print fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-2xl w-full p-5 shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Draf Tersimpan (IndexedDB)</h3>
+          <p id="draftUpdatedAt" class="text-xs text-slate-500">Memuat waktu simpan...</p>
+        </div>
+        <button onclick="closeDraftModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="draftContent" class="overflow-y-auto space-y-4 text-xs text-slate-800 pr-1 flex-1">
+        <!-- Konten draf di-render dari IndexedDB -->
+      </div>
+      <div class="flex justify-end gap-2 border-t border-slate-200 pt-3 mt-3">
+        <button onclick="createNewDraft()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500">+ Draf Baru</button>
+        <button onclick="closeDraftModal()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-700">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Konfirmasi Reset (Pengganti confirm()) -->
   <div id="resetModal" class="no-print fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
@@ -1046,6 +1069,7 @@
     const STORE_PHOTOS = "photos";
     let db = null;
     let saveTimer = null;
+    let activeDraftId = "current_lampiran3";
     let wawancaraList = [
       { id: 1, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
       { id: 2, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
@@ -1265,7 +1289,7 @@
         const tx = db.transaction([STORE_FORM], "readwrite");
         const store = tx.objectStore(STORE_FORM);
         const payload = {
-          id: "current_lampiran3",
+          id: activeDraftId,
           values: collectFormData(),
           updatedAt: new Date().toISOString()
         };
@@ -1274,7 +1298,9 @@
         tx.oncomplete = () => {
           const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
           document.getElementById("db-status").textContent = `Tersimpan di IndexedDB (${timeStr})`;
-          if (notify) showToast("Data formulir berhasil disimpan ke IndexedDB.");
+          const btnDraft = document.getElementById("btnViewDraft");
+          if (btnDraft) btnDraft.classList.remove("hidden");
+          if (notify) showToast("Data formulir berhasil disimpan ke daftar draf.");
         };
       } catch (err) {
         console.error(err);
@@ -1283,60 +1309,129 @@
     }
 
     // Memuat data formulir dari IndexedDB
-    function loadFormFromDB() {
+    function loadFormFromDB(targetId = null) {
       if (!db) return;
+      const idToLoad = targetId || activeDraftId;
       const tx = db.transaction([STORE_FORM], "readonly");
       const store = tx.objectStore(STORE_FORM);
-      const req = store.get("current_lampiran3");
+      const req = store.get(idToLoad);
 
       req.onsuccess = () => {
         if (req.result && req.result.values) {
+          activeDraftId = req.result.id;
           populateFormData(req.result.values);
+          const btnDraft = document.getElementById("btnViewDraft");
+          if (btnDraft) btnDraft.classList.remove("hidden");
         }
       };
     }
 
-    // Menangani upload foto & simpan ke IndexedDB (mencegah duplikasi render)
-    function handlePhotoUpload(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length || !db) return;
+    // Menampilkan Modal Lihat Draf (List Draf Tersimpan)
+    function openDraftModal() {
+      if (!db) return;
+      const modal = document.getElementById("draftModal");
+      const content = document.getElementById("draftContent");
+      const updatedEl = document.getElementById("draftUpdatedAt");
 
-      // Baca semua file secara paralel terlebih dahulu
-      const readPromises = files.map((file) => {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => resolve({
-            name: file.name,
-            type: file.type,
-            dataUrl: e.target.result,
-            caption: "",
-            createdAt: new Date().toISOString()
-          });
-          reader.onerror = () => reject(reader.error);
-          reader.readAsDataURL(file);
-        });
-      });
+      const tx = db.transaction([STORE_FORM, STORE_PHOTOS], "readonly");
+      const allDraftsReq = tx.objectStore(STORE_FORM).getAll();
+      const photoReq = tx.objectStore(STORE_PHOTOS).getAll();
 
-      Promise.all(readPromises)
-        .then((photoItems) => {
-          // Simpan seluruh foto dalam satu transaksi tunggal
-          const tx = db.transaction([STORE_PHOTOS], "readwrite");
-          const store = tx.objectStore(STORE_PHOTOS);
-          photoItems.forEach((item) => store.add(item));
+      tx.oncomplete = () => {
+        const drafts = (allDraftsReq.result || []).sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+        const photos = photoReq.result || [];
 
-          tx.oncomplete = () => {
-            renderPhotosFromDB();
-            showToast(`${photoItems.length} foto berhasil disimpan ke IndexedDB.`);
-          };
-          tx.onerror = () => {
-            showToast("Gagal menyimpan beberapa foto ke IndexedDB.", true);
-          };
-        })
-        .catch((err) => {
-          showToast("Gagal membaca file foto: " + err.message, true);
-        });
+        if (drafts.length === 0) {
+          updatedEl.textContent = "Belum ada draf tersimpan.";
+          content.innerHTML = `<p class="text-slate-500 italic py-6 text-center">Belum ada data yang disimpan di IndexedDB.</p>`;
+          modal.classList.remove("hidden");
+          return;
+        }
 
-      event.target.value = "";
+        updatedEl.textContent = `Total ${drafts.length} draf tersimpan (${photos.length} foto di galeri)`;
+
+        content.innerHTML = drafts.map((record) => {
+          const v = record.values || {};
+          const dt = record.updatedAt ? new Date(record.updatedAt).toLocaleString("id-ID") : "-";
+          const isActive = record.id === activeDraftId;
+          const pelabuhan = v.nama_pelabuhan || "Tanpa Nama Pelabuhan";
+          const tanggal = v.hari_tanggal || "-";
+          const checkedCount = Object.keys(v).filter((k) => k.startsWith("ind_") && v[k] === true).length;
+          const filledNotesCount = Object.keys(v).filter((k) => k.startsWith("ind_") && k.endsWith("_ket") && String(v[k]).trim() !== "").length;
+
+          return `
+            <div class="border ${isActive ? "border-indigo-400 bg-indigo-50/40" : "border-slate-200 bg-white"} rounded-lg p-3 shadow-sm">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="font-bold text-slate-900 text-sm">${pelabuhan}</h4>
+                    ${isActive ? `<span class="text-[10px] font-semibold bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">Aktif</span>` : ""}
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Hari/Tgl: ${tanggal} &bull; Disimpan: ${dt}</p>
+                  <p class="text-[11px] text-slate-600 mt-1">
+                    <strong>${checkedCount}</strong> centang indikator &bull; <strong>${filledNotesCount}</strong> uraian terisi
+                  </p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="editDraftById('${record.id}')"
+                    class="px-2.5 py-1.5 text-[11px] font-semibold rounded bg-indigo-600 text-white hover:bg-indigo-500">
+                    Edit
+                  </button>
+                  <button type="button" onclick="deleteDraftById('${record.id}')"
+                    class="px-2.5 py-1.5 text-[11px] font-semibold rounded bg-red-600 text-white hover:bg-red-500">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        modal.classList.remove("hidden");
+      };
+    }
+
+    function closeDraftModal() {
+      document.getElementById("draftModal").classList.add("hidden");
+    }
+
+    // Edit salah satu draf dari list
+    function editDraftById(id) {
+      activeDraftId = id;
+      loadFormFromDB(id);
+      renderPhotosFromDB();
+      closeDraftModal();
+      showToast("Draf dimuat ke formulir. Silakan lanjutkan mengedit.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Hapus salah satu draf dari list
+    function deleteDraftById(id) {
+      if (!db) return;
+      const tx = db.transaction([STORE_FORM], "readwrite");
+      tx.objectStore(STORE_FORM).delete(id);
+      tx.oncomplete = () => {
+        if (activeDraftId === id) {
+          activeDraftId = "draft_" + Date.now();
+        }
+        showToast("Draf berhasil dihapus.");
+        openDraftModal();
+      };
+    }
+
+    // Buat draf baru kosong tanpa menimpa draf lama di list
+    function createNewDraft() {
+      activeDraftId = "draft_" + Date.now();
+      document.getElementById("nataruForm").reset();
+      wawancaraList = [
+        { id: 1, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
+        { id: 2, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
+        { id: 3, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" }
+      ];
+      renderWawancaraTable();
+      closeDraftModal();
+      showToast("Draf baru siap diisi. Klik Simpan ke DB untuk menyimpan.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // Menampilkan semua foto dari IndexedDB
