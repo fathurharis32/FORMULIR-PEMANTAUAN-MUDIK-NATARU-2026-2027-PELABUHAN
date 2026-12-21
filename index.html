@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Pemantauan Mudik Nataru 2026/2027 - Lampiran 3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background-color: #e5e7eb;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Warna Indikator Sesuai Metode Pengambilan Data (PDF) - Hanya Teks */
+    .metode-merah {
+      color: #b91c1c;
+    }
+    .metode-biru {
+      color: #1d4ed8;
+    }
+    .metode-hijau {
+      color: #15803d;
+    }
+    .badge-metode {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 8pt;
+      background-color: #ffffff;
+      border: 1px solid currentColor;
+    }
+
+    .page-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 12mm 12mm 10mm 12mm;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    /* Tabel Formulir Presisi */
+    table.form-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      line-height: 1.28;
+    }
+
+    table.form-table th,
+    table.form-table td {
+      border: 1px solid #000;
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+
+    table.form-table th {
+      background-color: #e5e7eb;
+      font-weight: bold;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .section-row td {
+      background-color: #f3f4f6;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    /* Input dan Textarea menyatu dengan dokumen */
+    .doc-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 9.5pt;
+      color: #000;
+      outline: none;
+      padding: 1px 2px;
+    }
+
+    .doc-input:focus {
+      background-color: #fef9c3;
+    }
+
+    .doc-textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 9pt;
+      color: #000;
+      resize: vertical;
+      outline: none;
+      min-height: 28px;
+      line-height: 1.25;
+    }
+
+    .doc-textarea:focus {
+      background-color: #fef9c3;
+    }
+
+    .check-cell {
+      text-align: center !important;
+      vertical-align: middle !important;
+      cursor: pointer;
+      width: 44px;
+    }
+
+    .check-cell input[type="checkbox"],
+    .check-cell input[type="radio"] {
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      accent-color: #000;
+    }
+
+    .hint-text {
+      font-size: 7.5pt;
+      color: #4b5563;
+      font-style: italic;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .page-footer {
+      font-size: 8.5pt;
+      text-align: right;
+      border-top: 0.5px solid #9ca3af;
+      padding-top: 4px;
+      margin-top: 8px;
+      color: #111827;
+    }
+
+    /* Responsif untuk layar HP */
+    @media screen and (max-width: 820px) {
+      .page-sheet {
+        width: 98%;
+        min-height: auto;
+        padding: 12px;
+        margin: 10px auto;
+        overflow-x: auto;
+      }
+      table.form-table {
+        font-size: 8.5pt;
+      }
+    }
+
+    /* Aturan Cetak (Print) agar sama persis dengan PDF */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 4mm 4mm 2mm 4mm !important;
+        box-shadow: none !important;
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .page-break-photo {
+        page-break-before: always;
+        break-before: page;
+        margin-top: 0 !important;
+      }
+      .doc-textarea {
+        resize: none !important;
+        overflow: visible !important;
+      }
+      .doc-input:focus,
+      .doc-textarea:focus {
+        background: transparent !important;
+      }
+      .metode-merah,
+      .metode-biru,
+      .metode-hijau {
+        color: #000000 !important;
+      }
+    }
+
+    /* Mode sementara saat ekspor PDF ke Google Drive agar sama persis dengan hasil Print */
+    .pdf-export-mode {
+      background: #ffffff !important;
+    }
+    .pdf-export-mode .metode-merah,
+    .pdf-export-mode .metode-biru,
+    .pdf-export-mode .metode-hijau {
+      color: #000000 !important;
+    }
+    .pdf-export-mode .no-print {
+      display: none !important;
+    }
+    .pdf-export-mode .page-sheet {
+      width: 100% !important;
+      min-height: auto !important;
+      margin: 0 !important;
+      padding: 4mm 4mm 2mm 4mm !important;
+      box-shadow: none !important;
+    }
+    .pdf-export-mode .doc-textarea {
+      resize: none !important;
+      overflow: visible !important;
+    }
+    .pdf-export-mode .page-break-photo {
+      page-break-before: always !important;
+      break-before: page !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    .photo-section-box {
+      border: 1px solid #000;
+      background: #fff;
+      width: 100%;
+    }
+    .photo-section-header {
+      background-color: #e5e7eb;
+      border-bottom: 1px solid #000;
+      padding: 6px 8px;
+      font-weight: bold;
+      font-size: 9.5pt;
+    }
+    .photo-section-body {
+      padding: 8px;
+      min-height: 150px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toolbar Kontrol (Tidak ikut tercetak) -->
+  <div class="no-print sticky top-0 z-50 bg-slate-900 text-white shadow-lg border-b border-slate-700">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded text-sm">ORI</div>
+        <div>
+          <h1 class="text-sm font-bold leading-tight">Lampiran 3 - Pemantauan Mudik Nataru 2026/2027</h1>
+          <p id="db-status" class="text-xs text-emerald-400">Menghubungkan IndexedDB...</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="saveAllToDB(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+          <span>Simpan ke DB</span>
+        </button>
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+          <span>Cetak / Print PDF</span>
+        </button>
+        <button onclick="openDriveModal()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+          <span>Kirim ke Drive</span>
+        </button>
+        <button onclick="exportDataJSON()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+          Backup JSON
+        </button>
+        <label class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition cursor-pointer">
+          Restore JSON
+          <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+        </label>
+        <button onclick="openResetModal()" class="bg-red-600 hover:bg-red-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+          Reset Form
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm px-4 py-2.5 rounded-lg shadow-xl border border-slate-700 transition-opacity duration-300"></div>
+
+  <!-- Modal Konfirmasi Reset (Pengganti confirm()) -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-2xl">
+      <h3 class="text-base font-bold text-slate-900 mb-2">Hapus Semua Data?</h3>
+      <p class="text-sm text-slate-600 mb-4">Seluruh isian formulir dan foto yang tersimpan di IndexedDB akan dihapus secara permanen.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 text-sm rounded-lg border border-slate-300 hover:bg-slate-100">Batal</button>
+        <button onclick="confirmResetDB()" class="px-4 py-2 text-sm rounded-lg bg-red-600 text-white hover:bg-red-500">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kirim PDF ke Google Drive -->
+  <div id="driveModal" class="no-print fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-lg w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-slate-900">Kirim PDF ke Google Drive</h3>
+        <button onclick="closeDriveModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-3">
+        Masukkan <strong>URL Web App Google Apps Script</strong> Anda agar file PDF hasil formulir ini otomatis terunggah ke Google Drive.
+      </p>
+      <div class="mb-3">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">URL Web App Google Apps Script</label>
+        <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/....../exec"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      </div>
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama File PDF</label>
+        <input type="text" id="pdfFileNameInput" placeholder="Pemantauan_Nataru_Pelabuhan.pdf"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      </div>
+      <div id="driveProgress" class="hidden mb-3 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+        Sedang membuat PDF dan mengunggah ke Google Drive, mohon tunggu...
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeDriveModal()" class="px-4 py-2 text-xs rounded-lg border border-slate-300 hover:bg-slate-100">Tutup</button>
+        <button id="btnSendDrive" onclick="sendPdfToGoogleDrive()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-600 text-white hover:bg-amber-500">
+          Buat & Kirim ke Drive
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form id="nataruForm" onsubmit="return false;">
+
+    <!-- ==================== HALAMAN 1 ==================== -->
+    <section class="page-sheet" id="page-1">
+      <div>
+        <!-- Kop Surat -->
+        <div class="flex items-start justify-between border-b-2 border-black pb-2 mb-3">
+          <div class="w-16"></div>
+          <div class="text-center flex-1">
+            <div class="text-[11pt] font-bold tracking-wide">OMBUDSMAN REPUBLIK INDONESIA</div>
+            <div class="text-[12pt] font-bold">FORMULIR PEMANTAUAN MUDIK NATARU 2026/2027</div>
+            <div class="text-[11pt] font-bold">PELABUHAN (LAUT DAN PENYEBERANGAN)</div>
+          </div>
+          <div class="w-16"></div>
+        </div>
+
+        <!-- Tabel Identitas -->
+        <table class="form-table mb-2">
+          <tr>
+            <td style="width: 17%; font-weight: bold;">Hari/Tanggal</td>
+            <td style="width: 33%;">
+              <div class="flex items-center gap-1">
+                <span>:</span>
+                <input type="text" data-field="hari_tanggal" class="doc-input" placeholder="Contoh: Senin, 21 Des 2026" />
+              </div>
+            </td>
+            <td style="width: 18%; font-weight: bold;">Nama Pelabuhan</td>
+            <td style="width: 32%;">
+              <div class="flex items-center gap-1">
+                <span>:</span>
+                <input type="text" data-field="nama_pelabuhan" class="doc-input" />
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Kota/Kabupaten</td>
+            <td>
+              <div class="flex items-center gap-1">
+                <span>:</span>
+                <input type="text" data-field="kota_kab" class="doc-input" />
+              </div>
+            </td>
+            <td style="font-weight: bold;">Provinsi</td>
+            <td>
+              <div class="flex items-center gap-1">
+                <span>:</span>
+                <input type="text" data-field="provinsi" class="doc-input" />
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Waktu (Pukul)</td>
+            <td colspan="3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span>:</span>
+                <input type="text" data-field="waktu_mulai" class="doc-input" style="width: 75px; border-bottom: 1px dotted #000;" placeholder="08:00" />
+                <span>s.d.</span>
+                <input type="text" data-field="waktu_selesai" class="doc-input" style="width: 75px; border-bottom: 1px dotted #000;" placeholder="17:00" />
+                <span class="ml-2">(</span>
+                <label class="inline-flex items-center gap-0.5 cursor-pointer"><input type="radio" name="zona_waktu" value="WIB" data-field="zona_waktu" /> WIB</label>
+                <span>/</span>
+                <label class="inline-flex items-center gap-0.5 cursor-pointer"><input type="radio" name="zona_waktu" value="WITA" data-field="zona_waktu" /> WITA</label>
+                <span>/</span>
+                <label class="inline-flex items-center gap-0.5 cursor-pointer"><input type="radio" name="zona_waktu" value="WIT" data-field="zona_waktu" /> WIT</label>
+                <span>)</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Unsur Posko Terpadu</td>
+            <td colspan="3">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>:</span>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" data-field="unsur_dishub" /> Dishub/Perhubungan</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" data-field="unsur_kesehatan" /> Kesehatan</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" data-field="unsur_polri" /> Polri</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" data-field="unsur_tni" /> TNI</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" data-field="unsur_satpol" /> Satpol PP</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" data-field="unsur_basarnas" /> Basarnas</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" data-field="unsur_lainnya_cek" /> Lainnya:
+                  <input type="text" data-field="unsur_lainnya_teks" class="doc-input" style="width: 120px; border-bottom: 1px dotted #000;" />
+                </label>
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Petunjuk Singkat -->
+        <p class="text-[8.5pt] italic mb-2 leading-relaxed">
+          Petunjuk singkat: Beri tanda <strong>&#9745;</strong> pada kolom Ketersediaan dan Kondisi; tulis uraian pada kolom Keterangan/Uraian.
+        </p>
+
+        <!-- Tabel Utama Halaman 1 -->
+        <table class="form-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 5%;">No.</th>
+              <th rowspan="2" style="width: 45%;">INDIKATOR</th>
+              <th colspan="2" style="width: 14%;">KETERSEDIAAN</th>
+              <th colspan="2" style="width: 14%;">KONDISI</th>
+              <th rowspan="2" style="width: 22%;">KETERANGAN / URAIAN</th>
+            </tr>
+            <tr>
+              <th style="width: 7%; font-size: 7.5pt;">ADA</th>
+              <th style="width: 7%; font-size: 7.5pt;">TIDAK<br/>ADA</th>
+              <th style="width: 7%; font-size: 7.5pt;">BAIK</th>
+              <th style="width: 7%; font-size: 7.5pt;">KURANG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="section-row">
+              <td>A.</td>
+              <td colspan="6">PELAYANAN TRANSPORTASI DAN MOBILITAS MASYARAKAT</td>
+            </tr>
+            <tr class="metode-merah">
+              <td class="text-center font-bold">1.</td>
+              <td>Apakah sarana, prasarana, dan/atau fasilitas pelabuhan memadai untuk lonjakan pemudik?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1_kurang" /></td>
+              <td><textarea data-field="ind_1_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">a. Ruang tunggu/dermaga</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1a_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1a_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1a_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1a_kurang" /></td>
+              <td><textarea data-field="ind_1a_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">b. Toilet</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1b_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1b_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1b_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1b_kurang" /></td>
+              <td><textarea data-field="ind_1b_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">c. Mushola/Masjid</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1c_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1c_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1c_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1c_kurang" /></td>
+              <td><textarea data-field="ind_1c_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">d. Ruang laktasi</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1d_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1d_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1d_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1d_kurang" /></td>
+              <td><textarea data-field="ind_1d_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">e. P3K</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1e_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1e_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1e_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1e_kurang" /></td>
+              <td><textarea data-field="ind_1e_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">f. Area bermain anak</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1f_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1f_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1f_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1f_kurang" /></td>
+              <td><textarea data-field="ind_1f_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">g. APAR</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1g_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1g_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1g_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1g_kurang" /></td>
+              <td><textarea data-field="ind_1g_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">h. Area penyangga kendaraan</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1h_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1h_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1h_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1h_kurang" /></td>
+              <td><textarea data-field="ind_1h_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td></td>
+              <td class="pl-4">i. Kebersihan</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1i_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1i_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1i_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_1i_kurang" /></td>
+              <td><textarea data-field="ind_1i_ket" class="doc-textarea" style="min-height: 20px;"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td class="text-center font-bold">2.</td>
+              <td>Apakah tersedia jalur evakuasi untuk penanganan keadaan darurat?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_2_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_2_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_2_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_2_kurang" /></td>
+              <td><textarea data-field="ind_2_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">3.</td>
+              <td>Apakah antrean penumpang dan kendaraan di pelabuhan serta akses menuju pelabuhan dikendalikan (area penyangga, sistem pengaturan antrean)?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_3_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_3_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_3_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_3_kurang" /></td>
+              <td>
+                <span class="hint-text">Perkiraan jumlah penumpang; panjang antrean (km)</span>
+                <textarea data-field="ind_3_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">4.</td>
+              <td>Apakah tersedia loket dan petugas informasi?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_4_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_4_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_4_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_4_kurang" /></td>
+              <td>
+                <span class="hint-text">Apakah terdapat Petugas Khusus</span>
+                <textarea data-field="ind_4_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">5.</td>
+              <td>Apakah informasi perjalanan (jadwal pengumuman, penunjuk arah, petugas informasi) jelas dan terbarui?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_5_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_5_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_5_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_5_kurang" /></td>
+              <td><textarea data-field="ind_5_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">6.</td>
+              <td>Apakah terdapat mekanisme penanganan barang hilang dan ditemukan (<em>lost and found</em>)?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_6_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_6_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_6_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_6_kurang" /></td>
+              <td><textarea data-field="ind_6_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">7.</td>
+              <td>Apakah terdapat mekanisme pengaturan terkait penumpukan kendaraan pengantar dan penjemput penumpang di area parkir?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_7_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_7_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_7_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_7_kurang" /></td>
+              <td><textarea data-field="ind_7_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-merah">
+              <td class="text-center font-bold">8.</td>
+              <td>Apakah antrean dan penjualan tiket berjalan tertib?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_8_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_8_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_8_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_8_kurang" /></td>
+              <td><textarea data-field="ind_8_ket" class="doc-textarea"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2 ==================== -->
+    <section class="page-sheet" id="page-2">
+      <div>
+        <table class="form-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 5%;">No.</th>
+              <th rowspan="2" style="width: 45%;">INDIKATOR</th>
+              <th colspan="2" style="width: 14%;">KETERSEDIAAN</th>
+              <th colspan="2" style="width: 14%;">KONDISI</th>
+              <th rowspan="2" style="width: 22%;">KETERANGAN / URAIAN</th>
+            </tr>
+            <tr>
+              <th style="width: 7%; font-size: 7.5pt;">ADA</th>
+              <th style="width: 7%; font-size: 7.5pt;">TIDAK<br/>ADA</th>
+              <th style="width: 7%; font-size: 7.5pt;">BAIK</th>
+              <th style="width: 7%; font-size: 7.5pt;">KURANG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">9.</td>
+              <td>Apakah jumlah penumpang dan kendaraan sesuai kapasitas dan manifest?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_9_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_9_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_9_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_9_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah kapal kelebihan muatan</span>
+                <textarea data-field="ind_9_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">10.</td>
+              <td>Apakah terjadi keterlambatan atau pembatalan pelayaran (termasuk karena cuaca)?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_10_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_10_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_10_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_10_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah terlambat / dibatalkan</span>
+                <textarea data-field="ind_10_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">11.</td>
+              <td>Apakah penumpang terlantar ditangani (akomodasi, konsumsi, alih moda/jadwal)?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_11_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_11_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_11_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_11_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah penumpang terlantar</span>
+                <textarea data-field="ind_11_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">12.</td>
+              <td>Apakah tarif yang dikenakan sesuai ketentuan?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_12_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_12_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_12_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_12_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah temuan tarif tidak sesuai</span>
+                <textarea data-field="ind_12_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">13.</td>
+              <td>Apakah diskon Nataru dilaksanakan sesuai ketentuan (besaran, periode, kuota)?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_13_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_13_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_13_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_13_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah tiket diskon tersedia/terjual</span>
+                <textarea data-field="ind_13_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+
+            <tr class="section-row">
+              <td>B.</td>
+              <td colspan="6">RAMP CHECK</td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">14.</td>
+              <td>Apakah <em>ramp check</em> (pemeriksaan kelaikan) kapal dilakukan sebelum berlayar?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah kapal diperiksa / tidak laik. Jika belum dilakukan, tulis kapan ramp check terakhir dilakukan. Catatan: jika ada kapal yang belum dilakukan ramp check, ORI wajib meminta agar dilakukan ramp check.</span>
+                <textarea data-field="ind_14_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">a. Sertifikat kelaikan dan izin berlayar</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14a_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14a_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14a_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14a_kurang" /></td>
+              <td><span class="hint-text">Dokumen laik operasi kapal</span><textarea data-field="ind_14a_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">b. Pelampung</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14b_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14b_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14b_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14b_kurang" /></td>
+              <td><span class="hint-text">Lengkap dan sesuai jumlah penumpang</span><textarea data-field="ind_14b_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">c. Rakit penolong</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14c_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14c_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14c_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14c_kurang" /></td>
+              <td><span class="hint-text">Lengkap dan sesuai jumlah penumpang</span><textarea data-field="ind_14c_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">d. Sekoci</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14d_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14d_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14d_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14d_kurang" /></td>
+              <td><span class="hint-text">Lengkap dan sesuai jumlah penumpang</span><textarea data-field="ind_14d_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">e. APAR</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14e_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14e_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14e_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14e_kurang" /></td>
+              <td><textarea data-field="ind_14e_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">f. P3K</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14f_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14f_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14f_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_14f_kurang" /></td>
+              <td><textarea data-field="ind_14f_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">15.</td>
+              <td>Apakah tersedia petugas <em>ramp check</em>?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_15_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_15_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_15_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_15_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah petugas ramp check</span>
+                <textarea data-field="ind_15_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">16.</td>
+              <td>Apakah awak kapal telah menjalani pemeriksaan kesehatan?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_16_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_16_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_16_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_16_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah awak diperiksa</span>
+                <textarea data-field="ind_16_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">17.</td>
+              <td>Apakah tersedia petugas pemeriksa kesehatan awak kapal?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_17_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_17_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_17_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_17_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah petugas</span>
+                <textarea data-field="ind_17_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">18.</td>
+              <td>Apakah informasi cuaca/gelombang dipantau dan dijadikan dasar keberangkatan?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_18_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_18_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_18_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_18_kurang" /></td>
+              <td><textarea data-field="ind_18_ket" class="doc-textarea"></textarea></td>
+            </tr>
+
+            <tr class="section-row">
+              <td>C.</td>
+              <td colspan="6">POSKO TERPADU (PERHUBUNGAN, KESEHATAN, DAN PENGAMANAN)</td>
+            </tr>
+            <tr class="metode-merah">
+              <td class="text-center font-bold">19.</td>
+              <td>Apakah informasi terkait posko kesehatan, posko keamanan, atau posko terpadu mudah ditemukan?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_19_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_19_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_19_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_19_kurang" /></td>
+              <td>
+                <span class="hint-text">Jam operasional; unsur yang hadir</span>
+                <textarea data-field="ind_19_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">20.</td>
+              <td>Apakah tersedia layanan kesehatan di posko terpadu?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20_kurang" /></td>
+              <td><textarea data-field="ind_20_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">a. Petugas kesehatan/tenaga medis</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20a_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20a_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20a_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20a_kurang" /></td>
+              <td><span class="hint-text">Jumlah petugas; unsur/instansi asal</span><textarea data-field="ind_20a_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">b. Obat-obatan</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20b_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20b_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20b_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20b_kurang" /></td>
+              <td><textarea data-field="ind_20b_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">c. Ambulans</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20c_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20c_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20c_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20c_kurang" /></td>
+              <td><textarea data-field="ind_20c_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td></td>
+              <td class="pl-4">d. Tempat tidur</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20d_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20d_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20d_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20d_kurang" /></td>
+              <td><textarea data-field="ind_20d_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+            <tr class="metode-biru">
+              <td></td>
+              <td class="pl-4">e. Mekanisme rujukan</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20e_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20e_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20e_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_20e_kurang" /></td>
+              <td><textarea data-field="ind_20e_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3 ==================== -->
+    <section class="page-sheet" id="page-3">
+      <div>
+        <table class="form-table mb-4">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 5%;">No.</th>
+              <th rowspan="2" style="width: 45%;">INDIKATOR</th>
+              <th colspan="2" style="width: 14%;">KETERSEDIAAN</th>
+              <th colspan="2" style="width: 14%;">KONDISI</th>
+              <th rowspan="2" style="width: 22%;">KETERANGAN / URAIAN</th>
+            </tr>
+            <tr>
+              <th style="width: 7%; font-size: 7.5pt;">ADA</th>
+              <th style="width: 7%; font-size: 7.5pt;">TIDAK<br/>ADA</th>
+              <th style="width: 7%; font-size: 7.5pt;">BAIK</th>
+              <th style="width: 7%; font-size: 7.5pt;">KURANG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">21.</td>
+              <td>Apakah posko kesehatan/tenaga medis beroperasi 24 jam selama masa Nataru?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_21_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_21_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_21_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_21_kurang" /></td>
+              <td><textarea data-field="ind_21_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">22.</td>
+              <td>Apakah fasilitas kesehatan yang disediakan untuk pemudik tidak dipungut biaya?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_22_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_22_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_22_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_22_kurang" /></td>
+              <td><textarea data-field="ind_22_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-hijau">
+              <td class="text-center font-bold">23.</td>
+              <td>Apakah tersedia petugas pengamanan di posko terpadu?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_23_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_23_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_23_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_23_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah petugas; unsur pengamanan (Polri/TNI/Satpol PP/lainnya)</span>
+                <textarea data-field="ind_23_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">24.</td>
+              <td>Apakah dilakukan patroli rutin?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_24_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_24_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_24_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_24_kurang" /></td>
+              <td>
+                <span class="hint-text">Frekuensi patroli (kali)</span>
+                <textarea data-field="ind_24_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">25.</td>
+              <td>Apakah tersedia prosedur penanganan keadaan darurat?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_25_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_25_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_25_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_25_kurang" /></td>
+              <td><textarea data-field="ind_25_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">26.</td>
+              <td>Apakah tersedia tim SAR jika terdapat keadaan darurat?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_26_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_26_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_26_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_26_kurang" /></td>
+              <td><textarea data-field="ind_26_ket" class="doc-textarea"></textarea></td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">27.</td>
+              <td>Apakah terjadi kecelakaan/insiden keselamatan selama pemantauan, dan ditangani dengan cepat?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_27_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_27_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_27_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_27_kurang" /></td>
+              <td>
+                <span class="hint-text">Jumlah kejadian</span>
+                <textarea data-field="ind_27_ket" class="doc-textarea"></textarea>
+              </td>
+            </tr>
+            <tr class="metode-biru">
+              <td class="text-center font-bold">28.</td>
+              <td>Apakah posko keamanan/petugas keamanan beroperasi 24 jam selama masa Nataru?</td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_28_ada" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_28_tidak" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_28_baik" /></td>
+              <td class="check-cell"><input type="checkbox" data-field="ind_28_kurang" /></td>
+              <td><textarea data-field="ind_28_ket" class="doc-textarea"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Temuan Khusus / Catatan Pemantauan -->
+        <table class="form-table mb-4 temuan-table">
+          <tr>
+            <th style="text-align: left; padding: 6px;">Temuan Khusus / Catatan Pemantauan:</th>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">
+              <textarea data-field="temuan_khusus" class="doc-textarea" style="min-height: 95px;" placeholder="Tuliskan temuan khusus atau catatan pemantauan di sini..."></textarea>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Wawancara Pengguna -->
+        <div class="mb-4" id="wawancaraSection">
+          <div class="flex items-center justify-between gap-2 mb-2 px-2 py-1.5 bg-[#e5e7eb] border border-black font-bold text-[9.5pt]">
+            <span>Wawancara Pengguna: <span class="font-normal">(Minimal 3 Pengguna Layanan)</span></span>
+            <button type="button" onclick="addWawancara()" class="no-print bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1 rounded shrink-0">
+              + Tambah Responden
+            </button>
+          </div>
+          <div id="wawancaraContainer" class="flex flex-col gap-3">
+            <!-- Tabel Responden di-render secara dinamis -->
+          </div>
+        </div>
+
+        <!-- Foto / Dokumentasi (Disimpan di IndexedDB) -->
+        <div class="page-break-photo">
+          <div class="photo-section-box">
+            <div class="photo-section-header flex items-center justify-between">
+              <span>Foto/Dokumentasi</span>
+              <label class="no-print cursor-pointer bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-1 rounded">
+                + Upload Foto (IndexedDB)
+                <input type="file" id="photoUpload" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+              </label>
+            </div>
+            <div class="photo-section-body">
+              <div id="photoGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <!-- Foto yang diunggah akan tampil di sini -->
+              </div>
+              <p id="noPhotoMsg" class="text-center text-xs text-slate-400 italic py-8">
+                Belum ada foto dokumentasi. Klik tombol "+ Upload Foto" untuk menambahkan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </form>
+
+  <!-- ==================== JAVASCRIPT & INDEXEDDB ==================== -->
+  <script>
+    // Konfigurasi IndexedDB
+    const DB_NAME = "OmbudsmanNataruLampiran3DB";
+    const DB_VERSION = 1;
+    const STORE_FORM = "formData";
+    const STORE_PHOTOS = "photos";
+    let db = null;
+    let saveTimer = null;
+    let wawancaraList = [
+      { id: 1, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
+      { id: 2, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
+      { id: 3, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" }
+    ];
+
+    // Menampilkan notifikasi toast
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.className = `no-print fixed bottom-5 right-5 z-50 text-white text-sm px-4 py-2.5 rounded-lg shadow-xl border transition-opacity duration-300 ${
+        isError ? "bg-red-700 border-red-500" : "bg-slate-900 border-slate-700"
+      }`;
+      toast.style.display = "block";
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.style.display = "none";
+      }, 2600);
+    }
+
+    // Inisialisasi IndexedDB
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_FORM)) {
+            database.createObjectStore(STORE_FORM, { keyPath: "id" });
+          }
+          if (!database.objectStoreNames.contains(STORE_PHOTOS)) {
+            database.createObjectStore(STORE_PHOTOS, { keyPath: "id", autoIncrement: true });
+          }
+        };
+
+        request.onsuccess = (e) => {
+          db = e.target.result;
+          document.getElementById("db-status").textContent = "IndexedDB Aktif & Siap Menyimpan Otomatis";
+          resolve(db);
+        };
+
+        request.onerror = (e) => {
+          document.getElementById("db-status").textContent = "Gagal membuka IndexedDB";
+          document.getElementById("db-status").className = "text-xs text-red-400";
+          reject(e.target.error);
+        };
+      });
+    }
+
+    // Mengambil seluruh nilai dari input formulir
+    function collectFormData() {
+      const data = {};
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        const key = el.getAttribute("data-field");
+        if (el.type === "checkbox") {
+          data[key] = el.checked;
+        } else if (el.type === "radio") {
+          if (el.checked) data[key] = el.value;
+        } else {
+          data[key] = el.value;
+        }
+      });
+      data._wawancaraList = wawancaraList;
+      return data;
+    }
+
+    // Mengisi formulir dari data object
+    function populateFormData(data) {
+      if (!data) return;
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        const key = el.getAttribute("data-field");
+        if (data[key] === undefined) return;
+        if (el.type === "checkbox") {
+          el.checked = Boolean(data[key]);
+        } else if (el.type === "radio") {
+          el.checked = el.value === data[key];
+        } else {
+          el.value = data[key];
+        }
+      });
+
+      if (Array.isArray(data._wawancaraList) && data._wawancaraList.length > 0) {
+        wawancaraList = data._wawancaraList;
+      } else {
+        // Migrasi dari format lama jika ada
+        const legacy = [];
+        for (let i = 1; i <= 3; i++) {
+          legacy.push({
+            id: i,
+            nama: data[`wawancara_${i}_nama`] || "",
+            lp: data[`wawancara_${i}_lp`] || "",
+            fasilitas: data[`wawancara_${i}_fasilitas`] || "",
+            harga: data[`wawancara_${i}_harga`] || "",
+            pelayanan: data[`wawancara_${i}_pelayanan`] || "",
+            saran: data[`wawancara_${i}_saran`] || "",
+            lainnya: data[`wawancara_${i}_lainnya`] || ""
+          });
+        }
+        wawancaraList = legacy;
+      }
+      renderWawancaraTable();
+    }
+
+    // Render tabel wawancara sesuai format gambar (per blok Responden)
+    function renderWawancaraTable() {
+      const container = document.getElementById("wawancaraContainer");
+      if (!container) return;
+
+      const count = wawancaraList.length;
+      container.innerHTML = "";
+
+      wawancaraList.forEach((item, idx) => {
+        const namaVal = (item.nama || "").replace(/"/g, "&quot;");
+        const lpVal = (item.lp || "").replace(/"/g, "&quot;");
+
+        const table = document.createElement("table");
+        table.className = "form-table";
+        table.style.pageBreakInside = "avoid";
+        table.style.breakInside = "avoid";
+
+        table.innerHTML = `
+          <tr>
+            <th colspan="6" style="text-align: left; padding: 6px; background-color: #fff;">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-[9.5pt]">Responden ${idx + 1}</span>
+                ${count > 1 ? `<button type="button" onclick="removeWawancara(${idx})" title="Hapus Responden ${idx + 1}" class="no-print bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded leading-none">&times; Hapus</button>` : ""}
+              </div>
+            </th>
+          </tr>
+          <tr>
+            <td style="width: 18%; font-weight: bold; vertical-align: middle;">Nama</td>
+            <td style="width: 3%; text-align: center; font-weight: bold; vertical-align: middle;">:</td>
+            <td style="width: 63%; vertical-align: middle;">
+              <input type="text" value="${namaVal}" oninput="updateWawancara(${idx}, 'nama', this.value)" class="doc-input" />
+            </td>
+            <td style="width: 6%; font-weight: bold; text-align: center; vertical-align: middle;">L/P</td>
+            <td style="width: 3%; text-align: center; font-weight: bold; vertical-align: middle;">:</td>
+            <td style="width: 7%; vertical-align: middle;">
+              <input type="text" value="${lpVal}" oninput="updateWawancara(${idx}, 'lp', this.value)" class="doc-input text-center" placeholder="L/P" />
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; vertical-align: middle;">Fasilitas<br/><br/>Layanan</td>
+            <td style="text-align: center; font-weight: bold; vertical-align: middle;">:</td>
+            <td colspan="4">
+              <textarea oninput="updateWawancara(${idx}, 'fasilitas', this.value)" class="doc-textarea" style="min-height: 48px;">${item.fasilitas || ""}</textarea>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; vertical-align: middle;">Harga Tiket</td>
+            <td style="text-align: center; font-weight: bold; vertical-align: middle;">:</td>
+            <td colspan="4">
+              <textarea oninput="updateWawancara(${idx}, 'harga', this.value)" class="doc-textarea" style="min-height: 28px;">${item.harga || ""}</textarea>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; vertical-align: middle;">Pelayanan</td>
+            <td style="text-align: center; font-weight: bold; vertical-align: middle;">:</td>
+            <td colspan="4">
+              <textarea oninput="updateWawancara(${idx}, 'pelayanan', this.value)" class="doc-textarea" style="min-height: 28px;">${item.pelayanan || ""}</textarea>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; vertical-align: middle;">Saran/keluhan</td>
+            <td style="text-align: center; font-weight: bold; vertical-align: middle;">:</td>
+            <td colspan="4">
+              <textarea oninput="updateWawancara(${idx}, 'saran', this.value)" class="doc-textarea" style="min-height: 28px;">${item.saran || ""}</textarea>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; vertical-align: middle;">Hal lainnya</td>
+            <td style="text-align: center; font-weight: bold; vertical-align: middle;">:</td>
+            <td colspan="4">
+              <textarea oninput="updateWawancara(${idx}, 'lainnya', this.value)" class="doc-textarea" style="min-height: 44px;">${item.lainnya || ""}</textarea>
+            </td>
+          </tr>
+        `;
+        container.appendChild(table);
+      });
+    }
+
+    function updateWawancara(index, key, value) {
+      if (!wawancaraList[index]) return;
+      wawancaraList[index][key] = value;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => saveAllToDB(false), 400);
+    }
+
+    function addWawancara() {
+      wawancaraList.push({
+        id: Date.now(),
+        nama: "",
+        lp: "",
+        fasilitas: "",
+        harga: "",
+        pelayanan: "",
+        saran: "",
+        lainnya: ""
+      });
+      renderWawancaraTable();
+      saveAllToDB(false);
+      showToast(`Responden ${wawancaraList.length} ditambahkan.`);
+    }
+
+    function removeWawancara(index) {
+      if (wawancaraList.length <= 1) return;
+      wawancaraList.splice(index, 1);
+      renderWawancaraTable();
+      saveAllToDB(false);
+      showToast("Data responden dihapus.");
+    }
+
+    // Menyimpan data formulir ke IndexedDB
+    function saveAllToDB(notify = false) {
+      if (!db) return;
+      try {
+        const tx = db.transaction([STORE_FORM], "readwrite");
+        const store = tx.objectStore(STORE_FORM);
+        const payload = {
+          id: "current_lampiran3",
+          values: collectFormData(),
+          updatedAt: new Date().toISOString()
+        };
+        store.put(payload);
+
+        tx.oncomplete = () => {
+          const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          document.getElementById("db-status").textContent = `Tersimpan di IndexedDB (${timeStr})`;
+          if (notify) showToast("Data formulir berhasil disimpan ke IndexedDB.");
+        };
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal menyimpan data ke IndexedDB.", true);
+      }
+    }
+
+    // Memuat data formulir dari IndexedDB
+    function loadFormFromDB() {
+      if (!db) return;
+      const tx = db.transaction([STORE_FORM], "readonly");
+      const store = tx.objectStore(STORE_FORM);
+      const req = store.get("current_lampiran3");
+
+      req.onsuccess = () => {
+        if (req.result && req.result.values) {
+          populateFormData(req.result.values);
+        }
+      };
+    }
+
+    // Menangani upload foto & simpan ke IndexedDB (mencegah duplikasi render)
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length || !db) return;
+
+      // Baca semua file secara paralel terlebih dahulu
+      const readPromises = files.map((file) => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve({
+            name: file.name,
+            type: file.type,
+            dataUrl: e.target.result,
+            caption: "",
+            createdAt: new Date().toISOString()
+          });
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
+        });
+      });
+
+      Promise.all(readPromises)
+        .then((photoItems) => {
+          // Simpan seluruh foto dalam satu transaksi tunggal
+          const tx = db.transaction([STORE_PHOTOS], "readwrite");
+          const store = tx.objectStore(STORE_PHOTOS);
+          photoItems.forEach((item) => store.add(item));
+
+          tx.oncomplete = () => {
+            renderPhotosFromDB();
+            showToast(`${photoItems.length} foto berhasil disimpan ke IndexedDB.`);
+          };
+          tx.onerror = () => {
+            showToast("Gagal menyimpan beberapa foto ke IndexedDB.", true);
+          };
+        })
+        .catch((err) => {
+          showToast("Gagal membaca file foto: " + err.message, true);
+        });
+
+      event.target.value = "";
+    }
+
+    // Menampilkan semua foto dari IndexedDB
+    function renderPhotosFromDB() {
+      if (!db) return;
+      const gallery = document.getElementById("photoGallery");
+      const emptyMsg = document.getElementById("noPhotoMsg");
+
+      const tx = db.transaction([STORE_PHOTOS], "readonly");
+      const store = tx.objectStore(STORE_PHOTOS);
+      const req = store.getAll();
+
+      req.onsuccess = () => {
+        const photos = req.result || [];
+        // Bersihkan galeri tepat sebelum render agar tidak pernah terdouble
+        gallery.innerHTML = "";
+
+        if (photos.length === 0) {
+          emptyMsg.style.display = "block";
+          return;
+        }
+        emptyMsg.style.display = "none";
+
+        photos.forEach((photo) => {
+          const card = document.createElement("div");
+          card.className = "photo-card border border-slate-400 rounded p-1.5 bg-white flex flex-col justify-between";
+          card.style.pageBreakInside = "avoid";
+          card.style.breakInside = "avoid";
+          card.innerHTML = `
+            <div class="relative">
+              <img src="${photo.dataUrl}" alt="${photo.name}" class="w-full h-36 object-cover rounded border border-slate-200" />
+              <button type="button" onclick="deletePhoto(${photo.id})" title="Hapus Foto"
+                class="no-print absolute top-1 right-1 bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
+                &times;
+              </button>
+            </div>
+            <input type="text" value="${(photo.caption || "").replace(/"/g, "&quot;")}"
+              placeholder="Keterangan foto..."
+              onchange="updatePhotoCaption(${photo.id}, this.value)"
+              class="doc-input mt-1 text-[8pt] text-center border-t border-dotted border-slate-400 pt-1" />
+          `;
+          gallery.appendChild(card);
+        });
+      };
+    }
+
+    // Memperbarui keterangan foto di IndexedDB
+    function updatePhotoCaption(id, caption) {
+      if (!db) return;
+      const tx = db.transaction([STORE_PHOTOS], "readwrite");
+      const store = tx.objectStore(STORE_PHOTOS);
+      const req = store.get(id);
+      req.onsuccess = () => {
+        const item = req.result;
+        if (item) {
+          item.caption = caption;
+          store.put(item);
+        }
+      };
+    }
+
+    // Menghapus foto dari IndexedDB
+    function deletePhoto(id) {
+      if (!db) return;
+      const tx = db.transaction([STORE_PHOTOS], "readwrite");
+      tx.objectStore(STORE_PHOTOS).delete(id);
+      tx.oncomplete = () => {
+        renderPhotosFromDB();
+        showToast("Foto dihapus dari IndexedDB.");
+      };
+    }
+
+    // Backup data (form + foto) ke JSON
+    function exportDataJSON() {
+      if (!db) return;
+      const tx = db.transaction([STORE_PHOTOS], "readonly");
+      const req = tx.objectStore(STORE_PHOTOS).getAll();
+      req.onsuccess = () => {
+        const backup = {
+          form: collectFormData(),
+          photos: req.result || [],
+          exportedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Lampiran3_Nataru_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON berhasil diunduh.");
+      };
+    }
+
+    // ==================== KIRIM PDF KE GOOGLE DRIVE ====================
+    const GAS_URL_KEY = "nataru_gas_webapp_url";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwZcHaAbZVcpFhpVFneL4YJow97lGlaP4MP9QuMvu6Y3hcVoyp8wbaINK55YLZv8PqhkQ/exec";
+
+    // Helper: Konversi ArrayBuffer ke Base64 murni tanpa korup
+    function arrayBufferToBase64(buffer) {
+      let binary = "";
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const chunk = bytes.subarray(i, i + chunkSize);
+        binary += String.fromCharCode.apply(null, chunk);
+      }
+      return btoa(binary);
+    }
+
+    function openDriveModal() {
+      const savedUrl = localStorage.getItem(GAS_URL_KEY);
+      const useUrl = (savedUrl && savedUrl.endsWith("/exec")) ? savedUrl : DEFAULT_GAS_URL;
+      document.getElementById("gasUrlInput").value = useUrl;
+
+      const pelabuhan = (document.querySelector('[data-field="nama_pelabuhan"]')?.value || "Pelabuhan").trim().replace(/\s+/g, "_");
+      const tgl = new Date().toISOString().slice(0, 10);
+      document.getElementById("pdfFileNameInput").value = `Nataru_${pelabuhan}_${tgl}.pdf`;
+
+      document.getElementById("driveProgress").classList.add("hidden");
+      document.getElementById("driveModal").classList.remove("hidden");
+    }
+
+    function closeDriveModal() {
+      document.getElementById("driveModal").classList.add("hidden");
+    }
+
+    async function sendPdfToGoogleDrive() {
+      const gasUrl = document.getElementById("gasUrlInput").value.trim();
+      let fileName = document.getElementById("pdfFileNameInput").value.trim() || "Formulir_Nataru.pdf";
+      if (!fileName.toLowerCase().endsWith(".pdf")) fileName += ".pdf";
+
+      if (!gasUrl || !gasUrl.startsWith("https://script.google.com/")) {
+        showToast("Masukkan URL Web App Google Apps Script yang valid.", true);
+        return;
+      }
+
+      localStorage.setItem(GAS_URL_KEY, gasUrl);
+      const progressEl = document.getElementById("driveProgress");
+      const btn = document.getElementById("btnSendDrive");
+      progressEl.classList.remove("hidden");
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+
+      try {
+        const formEl = document.getElementById("nataruForm");
+        const photoSection = document.querySelector(".page-break-photo");
+        document.body.classList.add("pdf-export-mode");
+
+        const baseOpt = {
+          margin: 8,
+          filename: fileName,
+          image: { type: "jpeg", quality: 0.95 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            scrollY: 0,
+            backgroundColor: "#ffffff"
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        };
+
+        // Tahap 1: Keluarkan sementara Foto/Dokumentasi dari DOM agar mustahil terpotong/terdobel
+        let photoParent = null;
+        let photoNextSibling = null;
+        if (photoSection) {
+          photoParent = photoSection.parentNode;
+          photoNextSibling = photoSection.nextSibling;
+          photoParent.removeChild(photoSection);
+        }
+
+        const worker = html2pdf().set({
+          ...baseOpt,
+          pagebreak: { mode: ["css", "legacy"], avoid: ["tr", ".temuan-table", "#wawancaraSection table.form-table"] }
+        }).from(formEl).toPdf();
+
+        const pdf = await worker.get("pdf");
+
+        // Tahap 2: Kembalikan Foto/Dokumentasi ke DOM di tempatnya, lalu render ke halaman baru yang bersih
+        if (photoSection && photoParent) {
+          if (photoNextSibling) {
+            photoParent.insertBefore(photoSection, photoNextSibling);
+          } else {
+            photoParent.appendChild(photoSection);
+          }
+
+          // Gunakan kontainer sementara untuk merender Foto/Dokumentasi murni tanpa pengaruh CSS halaman lain
+          const tempWrap = document.createElement("div");
+          tempWrap.style.width = "194mm";
+          tempWrap.style.background = "#ffffff";
+          tempWrap.style.padding = "0";
+          tempWrap.style.margin = "0";
+          const clone = photoSection.cloneNode(true);
+          clone.classList.remove("page-break-photo");
+          clone.style.margin = "0";
+          clone.style.padding = "0";
+          tempWrap.appendChild(clone);
+          document.body.appendChild(tempWrap);
+
+          const photoCanvas = await html2pdf()
+            .set({
+              html2canvas: {
+                scale: 2,
+                useCORS: true,
+                logging: false,
+                scrollY: 0,
+                backgroundColor: "#ffffff"
+              }
+            })
+            .from(tempWrap)
+            .toCanvas()
+            .get("canvas");
+
+          document.body.removeChild(tempWrap);
+
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const pageHeight = pdf.internal.pageSize.getHeight();
+          const margin = 8;
+          const imgWidth = pageWidth - margin * 2;
+          const imgHeight = (photoCanvas.height * imgWidth) / photoCanvas.width;
+          const imgData = photoCanvas.toDataURL("image/jpeg", 0.95);
+
+          pdf.addPage();
+          if (imgHeight <= pageHeight - margin * 2) {
+            pdf.addImage(imgData, "JPEG", margin, margin, imgWidth, imgHeight);
+          } else {
+            let heightLeft = imgHeight;
+            let position = margin;
+            pdf.addImage(imgData, "JPEG", margin, position, imgWidth, imgHeight);
+            heightLeft -= (pageHeight - margin * 2);
+            while (heightLeft > 0) {
+              pdf.addPage();
+              position = margin - (imgHeight - heightLeft);
+              pdf.addImage(imgData, "JPEG", margin, position, imgWidth, imgHeight);
+              heightLeft -= (pageHeight - margin * 2);
+            }
+          }
+        }
+
+        // Konversi PDF final menjadi ArrayBuffer lalu ke Base64 murni agar valid di Google Drive
+        const pdfArrayBuffer = pdf.output("arraybuffer");
+        document.body.classList.remove("pdf-export-mode");
+        const base64Data = arrayBufferToBase64(pdfArrayBuffer);
+
+        const payload = JSON.stringify({
+          fileName: fileName,
+          mimeType: "application/pdf",
+          data: base64Data
+        });
+
+        try {
+          // Coba kirim normal terlebih dahulu untuk membaca respon JSON
+          const response = await fetch(gasUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: payload
+          });
+          const result = await response.json();
+          if (result && result.status === "success") {
+            showToast("PDF berhasil dikirim ke Google Drive!");
+            closeDriveModal();
+          } else {
+            throw new Error(result?.message || "Gagal mengunggah ke Drive.");
+          }
+        } catch (fetchErr) {
+          // Jika terblokir CORS (Failed to fetch), kirim ulang dengan mode no-cors
+          if (gasUrl.endsWith("/dev")) {
+            throw new Error("URL masih berakhiran /dev. Silakan Deploy sebagai Aplikasi Web (akses: Siapa saja) dan gunakan URL /exec.");
+          }
+          await fetch(gasUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: payload
+          });
+          showToast("Permintaan PDF dikirim ke Google Drive. Silakan cek Drive Anda.");
+          closeDriveModal();
+        }
+      } catch (err) {
+        document.body.classList.remove("pdf-export-mode");
+        console.error(err);
+        showToast("Gagal kirim ke Drive: " + err.message, true);
+      } finally {
+        document.body.classList.remove("pdf-export-mode");
+        progressEl.classList.add("hidden");
+        btn.disabled = false;
+        btn.classList.remove("opacity-60");
+      }
+    }
+
+    // Auto-save saat pengguna mengetik / mencentang
+    function bindAutoSave() {
+      document.getElementById("nataruForm").addEventListener("input", () => {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => saveAllToDB(false), 500);
+      });
+      document.getElementById("nataruForm").addEventListener("change", () => {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => saveAllToDB(false), 200);
+      });
+    }
+
+    // Jalankan saat halaman selesai dimuat
+    window.addEventListener("DOMContentLoaded", async () => {
+      try {
+        renderWawancaraTable();
+        await initDB();
+        loadFormFromDB();
+        renderPhotosFromDB();
+        bindAutoSave();
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
