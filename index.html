@@ -100,10 +100,13 @@
       font-family: inherit;
       font-size: 9pt;
       color: #000;
-      resize: vertical;
+      resize: none;
+      overflow: hidden;
       outline: none;
       min-height: 28px;
       line-height: 1.25;
+      box-sizing: border-box;
+      display: block;
     }
 
     .doc-textarea:focus {
@@ -577,7 +580,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_3_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_3_kurang" /></td>
               <td>
-                <span class="hint-text">Perkiraan jumlah penumpang; panjang antrean (km)</span>
                 <textarea data-field="ind_3_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -589,7 +591,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_4_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_4_kurang" /></td>
               <td>
-                <span class="hint-text">Apakah terdapat Petugas Khusus</span>
                 <textarea data-field="ind_4_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -662,7 +663,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_9_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_9_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah kapal kelebihan muatan</span>
                 <textarea data-field="ind_9_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -674,7 +674,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_10_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_10_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah terlambat / dibatalkan</span>
                 <textarea data-field="ind_10_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -686,7 +685,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_11_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_11_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah penumpang terlantar</span>
                 <textarea data-field="ind_11_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -698,7 +696,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_12_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_12_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah temuan tarif tidak sesuai</span>
                 <textarea data-field="ind_12_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -710,7 +707,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_13_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_13_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah tiket diskon tersedia/terjual</span>
                 <textarea data-field="ind_13_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -727,7 +723,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_14_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah kapal diperiksa / tidak laik. Jika belum dilakukan, tulis kapan ramp check terakhir dilakukan. Catatan: jika ada kapal yang belum dilakukan ramp check, ORI wajib meminta agar dilakukan ramp check.</span>
                 <textarea data-field="ind_14_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -738,7 +733,7 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_14a_tidak" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14a_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14a_kurang" /></td>
-              <td><span class="hint-text">Dokumen laik operasi kapal</span><textarea data-field="ind_14a_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+              <td><textarea data-field="ind_14a_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
             </tr>
             <tr class="metode-hijau">
               <td></td>
@@ -747,7 +742,7 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_14b_tidak" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14b_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14b_kurang" /></td>
-              <td><span class="hint-text">Lengkap dan sesuai jumlah penumpang</span><textarea data-field="ind_14b_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+              <td><textarea data-field="ind_14b_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
             </tr>
             <tr class="metode-hijau">
               <td></td>
@@ -756,7 +751,7 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_14c_tidak" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14c_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14c_kurang" /></td>
-              <td><span class="hint-text">Lengkap dan sesuai jumlah penumpang</span><textarea data-field="ind_14c_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+              <td><textarea data-field="ind_14c_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
             </tr>
             <tr class="metode-hijau">
               <td></td>
@@ -765,7 +760,7 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_14d_tidak" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14d_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_14d_kurang" /></td>
-              <td><span class="hint-text">Lengkap dan sesuai jumlah penumpang</span><textarea data-field="ind_14d_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+              <td><textarea data-field="ind_14d_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
             </tr>
             <tr class="metode-hijau">
               <td></td>
@@ -793,7 +788,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_15_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_15_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah petugas ramp check</span>
                 <textarea data-field="ind_15_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -805,7 +799,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_16_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_16_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah awak diperiksa</span>
                 <textarea data-field="ind_16_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -817,7 +810,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_17_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_17_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah petugas</span>
                 <textarea data-field="ind_17_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -843,7 +835,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_19_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_19_kurang" /></td>
               <td>
-                <span class="hint-text">Jam operasional; unsur yang hadir</span>
                 <textarea data-field="ind_19_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -863,7 +854,7 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_20a_tidak" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_20a_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_20a_kurang" /></td>
-              <td><span class="hint-text">Jumlah petugas; unsur/instansi asal</span><textarea data-field="ind_20a_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
+              <td><textarea data-field="ind_20a_ket" class="doc-textarea" style="min-height: 18px;"></textarea></td>
             </tr>
             <tr class="metode-hijau">
               <td></td>
@@ -952,7 +943,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_23_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_23_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah petugas; unsur pengamanan (Polri/TNI/Satpol PP/lainnya)</span>
                 <textarea data-field="ind_23_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -964,7 +954,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_24_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_24_kurang" /></td>
               <td>
-                <span class="hint-text">Frekuensi patroli (kali)</span>
                 <textarea data-field="ind_24_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -994,7 +983,6 @@
               <td class="check-cell"><input type="checkbox" data-field="ind_27_baik" /></td>
               <td class="check-cell"><input type="checkbox" data-field="ind_27_kurang" /></td>
               <td>
-                <span class="hint-text">Jumlah kejadian</span>
                 <textarea data-field="ind_27_ket" class="doc-textarea"></textarea>
               </td>
             </tr>
@@ -1171,6 +1159,20 @@
         wawancaraList = legacy;
       }
       renderWawancaraTable();
+      autoResizeAllTextareas();
+    }
+
+    // Fungsi agar tinggi textarea otomatis mengikuti panjang kalimat
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+
+    function autoResizeAllTextareas() {
+      document.querySelectorAll("textarea.doc-textarea").forEach((el) => {
+        autoResizeTextarea(el);
+      });
     }
 
     // Render tabel wawancara sesuai format gambar (per blok Responden)
@@ -1249,6 +1251,7 @@
         `;
         container.appendChild(table);
       });
+      autoResizeAllTextareas();
     }
 
     function updateWawancara(index, key, value) {
@@ -1725,7 +1728,10 @@
 
     // Auto-save saat pengguna mengetik / mencentang
     function bindAutoSave() {
-      document.getElementById("nataruForm").addEventListener("input", () => {
+      document.getElementById("nataruForm").addEventListener("input", (e) => {
+        if (e.target && e.target.tagName === "TEXTAREA") {
+          autoResizeTextarea(e.target);
+        }
         clearTimeout(saveTimer);
         saveTimer = setTimeout(() => saveAllToDB(false), 500);
       });
@@ -1743,6 +1749,7 @@
         loadFormFromDB();
         renderPhotosFromDB();
         bindAutoSave();
+        autoResizeAllTextareas();
       } catch (err) {
         console.error(err);
       }
