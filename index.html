@@ -220,6 +220,13 @@
       margin: 0 !important;
       padding: 4mm 4mm 2mm 4mm !important;
       box-shadow: none !important;
+      box-sizing: border-box !important;
+    }
+    .pdf-export-mode .temuan-table,
+    .pdf-export-mode #wawancaraSection table.form-table,
+    .pdf-export-mode .photo-section-box {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
     }
     .pdf-export-mode .doc-textarea {
       resize: none !important;
@@ -237,6 +244,7 @@
       border: 1px solid #000;
       background: #fff;
       width: 100%;
+      box-sizing: border-box;
     }
     .photo-section-header {
       background-color: #e5e7eb;
@@ -1437,6 +1445,91 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // ==================== MODAL RESET DB ====================
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmResetDB() {
+      if (!db) return;
+      const tx = db.transaction([STORE_FORM, STORE_PHOTOS], "readwrite");
+      tx.objectStore(STORE_FORM).clear();
+      tx.objectStore(STORE_PHOTOS).clear();
+      tx.oncomplete = () => {
+        activeDraftId = "current_lampiran3";
+        document.getElementById("nataruForm").reset();
+        wawancaraList = [
+          { id: 1, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
+          { id: 2, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" },
+          { id: 3, nama: "", lp: "", fasilitas: "", harga: "", pelayanan: "", saran: "", lainnya: "" }
+        ];
+        renderWawancaraTable();
+        renderPhotosFromDB();
+        const btnDraft = document.getElementById("btnViewDraft");
+        if (btnDraft) btnDraft.classList.add("hidden");
+        closeResetModal();
+        showToast("Semua data formulir dan foto telah dihapus.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    // ==================== UPLOAD & MANAJEMEN FOTO ====================
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      if (!db) {
+        showToast("IndexedDB belum siap. Mohon tunggu sebentar.", true);
+        return;
+      }
+
+      let processed = 0;
+      files.forEach((file) => {
+        if (!file.type.startsWith("image/")) {
+          showToast(`File "${file.name}" bukan gambar.`, true);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          const tx = db.transaction([STORE_PHOTOS], "readwrite");
+          const store = tx.objectStore(STORE_PHOTOS);
+          store.add({
+            name: file.name,
+            dataUrl: dataUrl,
+            caption: "",
+            uploadedAt: new Date().toISOString()
+          });
+
+          tx.oncomplete = () => {
+            processed++;
+            if (processed === files.length) {
+              renderPhotosFromDB();
+              showToast(`${processed} foto berhasil diunggah & disimpan ke IndexedDB.`);
+            }
+          };
+
+          tx.onerror = () => {
+            showToast(`Gagal menyimpan foto "${file.name}".`, true);
+          };
+        };
+
+        reader.onerror = () => {
+          showToast(`Gagal membaca file "${file.name}".`, true);
+        };
+
+        reader.readAsDataURL(file);
+      });
+
+      // Reset input agar file yang sama bisa dipilih ulang jika diperlukan
+      event.target.value = "";
+    }
+
     // Menampilkan semua foto dari IndexedDB
     function renderPhotosFromDB() {
       if (!db) return;
@@ -1527,6 +1620,45 @@
         URL.revokeObjectURL(url);
         showToast("Backup JSON berhasil diunduh.");
       };
+    }
+
+    // Restore data (form + foto) dari JSON
+    function importDataJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file || !db) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.form) {
+            populateFormData(parsed.form);
+            saveAllToDB(false);
+          }
+          if (Array.isArray(parsed.photos)) {
+            const tx = db.transaction([STORE_PHOTOS], "readwrite");
+            const store = tx.objectStore(STORE_PHOTOS);
+            store.clear();
+            parsed.photos.forEach((p) => {
+              const photoCopy = { ...p };
+              delete photoCopy.id; // biar autoIncrement tidak bentrok
+              store.add(photoCopy);
+            });
+            tx.oncomplete = () => {
+              renderPhotosFromDB();
+              showToast("Restore JSON (formulir & foto) berhasil!");
+            };
+          } else {
+            showToast("Restore JSON (formulir) berhasil!");
+          }
+        } catch (err) {
+          console.error(err);
+          showToast("File JSON tidak valid atau rusak.", true);
+        }
+      };
+      reader.onerror = () => showToast("Gagal membaca file JSON.", true);
+      reader.readAsText(file);
+      event.target.value = "";
     }
 
     // ==================== KIRIM PDF KE GOOGLE DRIVE ====================
@@ -1622,21 +1754,41 @@
             photoParent.appendChild(photoSection);
           }
 
-          // Gunakan kontainer sementara untuk merender Foto/Dokumentasi murni tanpa pengaruh CSS halaman lain
+          // Gunakan kontainer sementara yang meniru persis struktur .page-sheet di dalam #nataruForm
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const pageHeight = pdf.internal.pageSize.getHeight();
+          const margin = 8;
+          const contentWidthMm = pageWidth - margin * 2; // 194mm
+
+          // Buat kontainer sementara di dalam #nataruForm agar lebar & CSS 100% identik dengan halaman sebelumnya
           const tempWrap = document.createElement("div");
-          tempWrap.style.width = "194mm";
+          tempWrap.className = "page-sheet";
+          tempWrap.style.width = "100%";
+          tempWrap.style.minHeight = "auto";
           tempWrap.style.background = "#ffffff";
-          tempWrap.style.padding = "0";
+          tempWrap.style.padding = "4mm 4mm 2mm 4mm";
           tempWrap.style.margin = "0";
+          tempWrap.style.boxShadow = "none";
+          tempWrap.style.boxSizing = "border-box";
+
           const clone = photoSection.cloneNode(true);
           clone.classList.remove("page-break-photo");
           clone.style.margin = "0";
           clone.style.padding = "0";
+          clone.style.width = "100%";
+          clone.style.boxSizing = "border-box";
+
+          // Pastikan tombol no-print ikut tersembunyi di clone
+          clone.querySelectorAll(".no-print").forEach((el) => {
+            el.style.display = "none";
+          });
+
           tempWrap.appendChild(clone);
-          document.body.appendChild(tempWrap);
+          formEl.appendChild(tempWrap);
 
           const photoCanvas = await html2pdf()
             .set({
+              margin: 0,
               html2canvas: {
                 scale: 2,
                 useCORS: true,
@@ -1649,12 +1801,9 @@
             .toCanvas()
             .get("canvas");
 
-          document.body.removeChild(tempWrap);
+          formEl.removeChild(tempWrap);
 
-          const pageWidth = pdf.internal.pageSize.getWidth();
-          const pageHeight = pdf.internal.pageSize.getHeight();
-          const margin = 8;
-          const imgWidth = pageWidth - margin * 2;
+          const imgWidth = contentWidthMm;
           const imgHeight = (photoCanvas.height * imgWidth) / photoCanvas.width;
           const imgData = photoCanvas.toDataURL("image/jpeg", 0.95);
 
