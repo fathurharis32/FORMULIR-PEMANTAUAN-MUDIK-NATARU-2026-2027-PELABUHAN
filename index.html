@@ -937,10 +937,14 @@
     // ==================== KIRIM DATA KE GAS (SERVER-SIDE TEXT PDF) ====================
     const GAS_URL_KEY = "nataru_gas_webapp_url";
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwv5oeE_1NhL2_Ry4vdoN1z1MVnjXomAJ6vpgSCdxWdmKyy8PhiqPR6LlquUxNUDKtZAw/exec";
+    const OLD_GAS_URL = "https://script.google.com/macros/s/AKfycbwZcHaAbZVcpFhpVFneL4YJow97lGlaP4MP9QuMvu6Y3hcVoyp8wbaINK55YLZv8PqhkQ/exec";
 
     function openDriveModal() {
       const savedUrl = localStorage.getItem(GAS_URL_KEY);
-      document.getElementById("gasUrlInput").value = (savedUrl && savedUrl.endsWith("/exec")) ? savedUrl : DEFAULT_GAS_URL;
+      const isValidNewUrl = savedUrl && savedUrl.endsWith("/exec") && savedUrl !== OLD_GAS_URL;
+      const finalUrl = isValidNewUrl ? savedUrl : DEFAULT_GAS_URL;
+      if (!isValidNewUrl) localStorage.setItem(GAS_URL_KEY, DEFAULT_GAS_URL);
+      document.getElementById("gasUrlInput").value = finalUrl;
       const pelabuhan = (document.querySelector('[data-field="nama_pelabuhan"]')?.value || "Pelabuhan").trim().replace(/\s+/g, "_");
       const tgl = new Date().toISOString().slice(0, 10);
       document.getElementById("pdfFileNameInput").value = `Nataru_${pelabuhan}_${tgl}.pdf`;
